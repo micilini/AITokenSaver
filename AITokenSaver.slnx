@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AITokenSaver.App/AITokenSaver.App.csproj" />
+  <Project Path="AITokenSaver.Core/AITokenSaver.Core.csproj" />
+  <Project Path="AITokenSaver.Tray/AITokenSaver.Tray.csproj" />
+</Solution>

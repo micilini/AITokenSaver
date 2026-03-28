@@ -1,0 +1,105 @@
+# ===========================
+# Build output
+# ===========================
+**/bin/
+**/obj/
+**/publish/
+**/artifacts/
+**/AppPackages/
+**/BundleArtifacts/
+
+# ===========================
+# User-specific files
+# ===========================
+*.user
+*.suo
+*.cache
+*.DotSettings.user
+
+# ===========================
+# IDE / Editor
+# ===========================
+.vs/
+.idea/
+.vscode/
+_ReSharper*/
+*.rsuser
+*.sln.docstates
+
+# ===========================
+# NuGet
+# ===========================
+**/packages/
+*.nupkg
+**/TestResults/
+
+# ===========================
+# Publish profiles (contain local paths)
+# ===========================
+**/PublishProfiles/*.pubxml
+**/PublishProfiles/*.pubxml.user
+
+# ===========================
+# WebView2
+# ===========================
+**/*.exe.WebView2/
+
+# ===========================
+# OS junk
+# ===========================
+Thumbs.db
+Desktop.ini
+.DS_Store
+ehthumbs.db
+
+# ===========================
+# Temp / swap files
+# ===========================
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# ===========================
+# Logs
+# ===========================
+*.log
+npm-debug.log*
+
+# ===========================
+# Archives (don't commit build zips)
+# ===========================
+*.zip
+*.rar
+*.7z
+
+# ===========================
+# Node (if any front-end tooling)
+# ===========================
+**/node_modules/
+**/dist/
+**/.vite/
+
+# ===========================
+# JetBrains Rider
+# ===========================
+*.sln.iml
+
+# ===========================
+# Crash dumps
+# ===========================
+*.dmp
+*.stackdump
+
+# ===========================
+# SQLite databases (generated at runtime)
+# ===========================
+*.db
+*.db-shm
+*.db-wal
+
+# ===========================
+# DPAPI key files (generated at runtime)
+# ===========================
+*.ats

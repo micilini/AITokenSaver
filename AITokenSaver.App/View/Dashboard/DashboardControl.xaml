@@ -1,0 +1,207 @@
+﻿<UserControl x:Class="AITokenSaver.App.View.Dashboard.DashboardControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             FontFamily="/AITokenSaver.App;component/Assets/Fonts/#Inter"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="ClearType">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F6F7FB" />
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="MutedBackgroundBrush" Color="#F3F4F8" />
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#E7EAF3" />
+        <SolidColorBrush x:Key="TitleBrush" Color="#131722" />
+        <SolidColorBrush x:Key="BodyBrush" Color="#667085" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB" />
+        <SolidColorBrush x:Key="SuccessBrush" Color="#16A34A" />
+        <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
+        <SolidColorBrush x:Key="WarningBrush" Color="#D97706" />
+
+        <Style x:Key="PrimaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource TitleBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="10" />
+        </Style>
+
+        <Style x:Key="SectionTitleTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{StaticResource BodyBrush}" />
+        </Style>
+
+        <Style x:Key="MetricValueTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TitleBrush}" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource PageBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1"
+                        CornerRadius="18"
+                        Padding="20"
+                        Margin="0,0,0,18">
+                    <UniformGrid Columns="3">
+                        <Border Background="{StaticResource MutedBackgroundBrush}"
+                                CornerRadius="14"
+                                Padding="18"
+                                Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Projects monitored"
+                                           Style="{StaticResource SectionTitleTextStyle}" />
+                                <TextBlock Text="{Binding ProjectCount}"
+                                           Style="{StaticResource MetricValueTextStyle}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{StaticResource MutedBackgroundBrush}"
+                                CornerRadius="14"
+                                Padding="18"
+                                Margin="4,0">
+                            <StackPanel>
+                                <TextBlock Text="Tokens saved (all time)"
+                                           Style="{StaticResource SectionTitleTextStyle}" />
+                                <TextBlock Text="{Binding TotalTokensSaved}"
+                                           Style="{StaticResource MetricValueTextStyle}"
+                                           Foreground="{StaticResource SuccessBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{StaticResource MutedBackgroundBrush}"
+                                CornerRadius="14"
+                                Padding="18"
+                                Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Average savings"
+                                           Style="{StaticResource SectionTitleTextStyle}" />
+                                <TextBlock Text="{Binding AverageSavings}"
+                                           Style="{StaticResource MetricValueTextStyle}"
+                                           Foreground="{StaticResource PrimaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </Border>
+
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                                Orientation="Vertical"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Your projects"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TitleBrush}" />
+                        <TextBlock Text="Monitor indexed codebases and open project context panels."
+                                   FontSize="12"
+                                   Foreground="{StaticResource BodyBrush}"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="+ Add project"
+                            Command="{Binding AddProjectCommand}"
+                            Style="{StaticResource PrimaryActionButtonStyle}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center" />
+                </Grid>
+
+                <ItemsControl Grid.Row="2"
+                              ItemsSource="{Binding Projects}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource BorderBrushSoft}"
+                                    BorderThickness="1"
+                                    Background="{StaticResource CardBackgroundBrush}"
+                                    CornerRadius="16"
+                                    Padding="16"
+                                    Margin="0,0,0,10"
+                                    Cursor="Hand"
+                                    MouseLeftButtonUp="ProjectCard_Click">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Ellipse Grid.Column="0"
+                                             Width="10"
+                                             Height="10"
+                                             Fill="{Binding StatusColor}"
+                                             VerticalAlignment="Top"
+                                             Margin="0,6,14,0" />
+
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TitleBrush}" />
+                                        <TextBlock Margin="0,4,0,0"
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource BodyBrush}">
+                                            <Run Text="{Binding Languages, Mode=OneWay}" />
+                                            <Run Text=" / " />
+                                            <Run Text="{Binding TotalFiles, Mode=OneWay}" />
+                                            <Run Text=" files / " />
+                                            <Run Text="{Binding TotalSymbols, Mode=OneWay}" />
+                                            <Run Text=" symbols" />
+                                        </TextBlock>
+                                        <TextBlock Margin="0,4,0,0"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource WarningBrush}"
+                                                   Visibility="{Binding LargeProjectWarningVisibility}">
+                                            <Run Text="💡" />
+                                            <Run Text=" Symbol list limited for performance. Context generation still uses all symbols." />
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center">
+                                        <TextBlock HorizontalAlignment="Right"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource SuccessBrush}">
+                                            <Run Text="{Binding AverageSavingsPercent, StringFormat='{}{0:N0}%', Mode=OneWay}" />
+                                            <Run Text=" saved" />
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding LastIndexedText}"
+                                                   HorizontalAlignment="Right"
+                                                   Margin="0,4,0,0"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource BodyBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

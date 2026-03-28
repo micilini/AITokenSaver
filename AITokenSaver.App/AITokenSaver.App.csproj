@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+	<UseWPF>true</UseWPF>
+	<ApplicationIcon>logo-ats.ico</ApplicationIcon>
+	<AssemblyName>AITokenSaver</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Images\icon-add-project.png" />
+    <None Remove="Assets\Images\icon-back.png" />
+    <None Remove="Assets\Images\icon-copy.png" />
+    <None Remove="Assets\Images\icon-generate.png" />
+    <None Remove="Assets\Images\icon-project-gray.png" />
+    <None Remove="Assets\Images\icon-project-green.png" />
+    <None Remove="Assets\Images\icon-project-yellow.png" />
+    <None Remove="Assets\Images\icon-reindex.png" />
+    <None Remove="Assets\Images\icon-remove.png" />
+    <None Remove="Assets\Images\icon-save-md.png" />
+    <None Remove="Assets\Images\icon-search.png" />
+    <None Remove="Assets\Images\icon-settings.png" />
+    <None Remove="Assets\Images\image-splash-screen.png" />
+    <None Remove="Assets\Images\logo-ats.png" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="logo-ats.ico" />
+		<Resource Include="Assets\Fonts\Inter\*.otf" />
+	</ItemGroup>
+
+  <ItemGroup>
+	<FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+	<PackageReference Include="MaterialDesignThemes" Version="4.1.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="sqlite-net-sqlcipher" Version="1.9.172" />
+	<PackageReference Include="System.IO.Pipes.AccessControl" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AITokenSaver.Core\AITokenSaver.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Images\icon-add-project.png" />
+    <Resource Include="Assets\Images\icon-back.png" />
+    <Resource Include="Assets\Images\icon-copy.png" />
+    <Resource Include="Assets\Images\icon-generate.png" />
+    <Resource Include="Assets\Images\icon-project-gray.png" />
+    <Resource Include="Assets\Images\icon-project-green.png" />
+    <Resource Include="Assets\Images\icon-project-yellow.png" />
+    <Resource Include="Assets\Images\icon-reindex.png" />
+    <Resource Include="Assets\Images\icon-remove.png" />
+    <Resource Include="Assets\Images\icon-save-md.png" />
+    <Resource Include="Assets\Images\icon-search.png" />
+    <Resource Include="Assets\Images\icon-settings.png" />
+    <Resource Include="Assets\Images\image-splash-screen.png" />
+    <Resource Include="Assets\Images\logo-ats.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Fonts\Inter\" />
+  </ItemGroup>
+
+</Project>

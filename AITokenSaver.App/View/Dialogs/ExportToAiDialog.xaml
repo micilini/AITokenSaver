@@ -1,0 +1,236 @@
+﻿<Window x:Class="AITokenSaver.App.View.Dialogs.ExportToAiDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Export to AI - AITokenSaver"
+        SizeToContent="WidthAndHeight"
+        MinWidth="500"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow"
+        Background="#F6F7FB"
+        FontFamily="/AITokenSaver.App;component/Assets/Fonts/#Inter"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PageBackgroundBrush"  Color="#F6F7FB" />
+        <SolidColorBrush x:Key="CardBackgroundBrush"  Color="#FFFFFF" />
+        <SolidColorBrush x:Key="MutedBackgroundBrush" Color="#F3F4F8" />
+        <SolidColorBrush x:Key="BorderBrushSoft"      Color="#E7EAF3" />
+        <SolidColorBrush x:Key="TitleBrush"           Color="#131722" />
+        <SolidColorBrush x:Key="BodyBrush"            Color="#667085" />
+        <SolidColorBrush x:Key="SubtleBrush"          Color="#98A2B3" />
+        <SolidColorBrush x:Key="PrimaryBrush"         Color="#2563EB" />
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background"       Value="{StaticResource CardBackgroundBrush}" />
+            <Setter Property="BorderBrush"      Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness"  Value="1" />
+            <Setter Property="CornerRadius"     Value="14" />
+            <Setter Property="Padding"          Value="18" />
+            <Setter Property="Margin"           Value="0,0,0,12" />
+        </Style>
+
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource SubtleBrush}" />
+            <Setter Property="Margin"     Value="0,0,0,10" />
+        </Style>
+
+        <Style x:Key="RadioLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"    Value="13" />
+            <Setter Property="FontWeight"  Value="Medium" />
+            <Setter Property="Foreground"  Value="{StaticResource TitleBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="RadioHintStyle" TargetType="TextBlock">
+            <Setter Property="FontSize"   Value="11" />
+            <Setter Property="Foreground" Value="{StaticResource SubtleBrush}" />
+            <Setter Property="Margin"     Value="0,2,0,0" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button"
+               BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+            <Setter Property="FontSize"   Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding"    Value="20,9" />
+            <Setter Property="Cursor"     Value="Hand" />
+            <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="10" />
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button"
+               BasedOn="{StaticResource MaterialDesignRaisedButton}">
+            <Setter Property="FontSize"     Value="12" />
+            <Setter Property="FontWeight"   Value="SemiBold" />
+            <Setter Property="Padding"      Value="24,9" />
+            <Setter Property="Background"   Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Foreground"   Value="White" />
+            <Setter Property="BorderBrush"  Value="Transparent" />
+            <Setter Property="Cursor"       Value="Hand" />
+            <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="10" />
+        </Style>
+
+        <Style x:Key="PathBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize"                  Value="12" />
+            <Setter Property="Foreground"                Value="{StaticResource BodyBrush}" />
+            <Setter Property="Background"                Value="{StaticResource MutedBackgroundBrush}" />
+            <Setter Property="BorderBrush"               Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="BorderThickness"           Value="1" />
+            <Setter Property="IsReadOnly"                Value="True" />
+            <Setter Property="VerticalContentAlignment"  Value="Center" />
+            <Setter Property="Padding"                   Value="10,0" />
+            <Setter Property="Height"                    Value="36" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="24" Width="480">
+
+        
+        <TextBlock Text="Export to AI"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource TitleBrush}"
+                   Margin="0,0,0,4" />
+        <TextBlock FontSize="13"
+                   Foreground="{StaticResource BodyBrush}"
+                   Margin="0,0,0,20">
+            <Run Text="Project: " />
+            <Run Text="{Binding ProjectName, Mode=OneWay}" FontWeight="SemiBold"
+                 Foreground="{StaticResource TitleBrush}" />
+        </TextBlock>
+
+        
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="DESTINATION" Style="{StaticResource SectionLabelStyle}" />
+
+                
+                <RadioButton GroupName="Destination"
+                             IsChecked="{Binding ExportAsZip}"
+                             Margin="0,0,0,12"
+                             Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="Export as .zip" Style="{StaticResource RadioLabelStyle}" />
+                        <TextBlock Text="One compressed file — ideal for AI chat uploads"
+                                   Style="{StaticResource RadioHintStyle}" />
+                    </StackPanel>
+                </RadioButton>
+
+                
+                <RadioButton GroupName="Destination"
+                             IsChecked="{Binding ExportToFolder}"
+                             Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="Export to folder" Style="{StaticResource RadioLabelStyle}" />
+                        <TextBlock Text="Loose files — ideal for local AI tools (Cursor, Claude Code, etc.)"
+                                   Style="{StaticResource RadioHintStyle}" />
+                    </StackPanel>
+                </RadioButton>
+
+                
+                <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Margin="0,0,8,0">
+                        <TextBox Style="{StaticResource PathBoxStyle}"
+                                 Text="{Binding DestinationPath, Mode=OneWay}" />
+                        <TextBlock Text="No destination selected"
+                                   FontSize="12"
+                                   Foreground="{StaticResource SubtleBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="11,0,0,0"
+                                   IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DestinationPath}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    <Button Grid.Column="1"
+                            Content="Browse"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding BrowseCommand}"
+                            Foreground="{StaticResource TitleBrush}"
+                            BorderBrush="{StaticResource BorderBrushSoft}"
+                            Background="Transparent" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        
+        <Border Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="FILE STRUCTURE" Style="{StaticResource SectionLabelStyle}" />
+
+                
+                <RadioButton GroupName="Structure"
+                             IsChecked="{Binding PreserveStructure}"
+                             Margin="0,0,0,12"
+                             Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="Preserve subfolders  (recommended)"
+                                   Style="{StaticResource RadioLabelStyle}" />
+                        <TextBlock Text="src/Models/User.cs  →  src/Models/User.cs"
+                                   Style="{StaticResource RadioHintStyle}" />
+                    </StackPanel>
+                </RadioButton>
+
+                
+                <RadioButton GroupName="Structure"
+                             IsChecked="{Binding FlatStructure}"
+                             Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="Flat — all files in root"
+                                   Style="{StaticResource RadioLabelStyle}" />
+                        <TextBlock Text="src/Models/User.cs  →  src_Models_User.cs"
+                                   Style="{StaticResource RadioHintStyle}" />
+                    </StackPanel>
+                </RadioButton>
+            </StackPanel>
+        </Border>
+
+        
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,4,0,0">
+            <Button Content="Cancel"
+                    Style="{StaticResource ActionButtonStyle}"
+                    Command="{Binding CancelCommand}"
+                    Foreground="{StaticResource BodyBrush}"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    Background="Transparent"
+                    Margin="0,0,10,0" />
+            <Button Content="Export"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding ExportCommand}"
+                    IsEnabled="{Binding IsValid}" />
+        </StackPanel>
+
+    </StackPanel>
+</Window>
