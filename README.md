@@ -24,6 +24,8 @@ When you ask an AI assistant to help with your code, you typically paste a bunch
 
 No cloud. No subscriptions. No data leaving your machine.
 
+Windows 10/11 64 Bits? Download it here: https://github.com/micilini/AITokenSaver/releases/download/1.0.0/AITokenSaver-1.0.0-Installer-x64.zip
+
 ---
 
 <p align="center">
